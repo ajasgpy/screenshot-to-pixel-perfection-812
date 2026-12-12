@@ -85,10 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Prisma | Gestão com clareza" },
+      { title: "Precifica | Gestão com clareza" },
       { name: "description", content: "Canais, produtos e tributação por organização." },
-      { name: "author", content: "Prisma" },
-      { property: "og:title", content: "Prisma | Gestão com clareza" },
+      { name: "author", content: "Precifica" },
+      { property: "og:title", content: "Precifica | Gestão com clareza" },
       { property: "og:description", content: "Canais, produtos e tributação por organização." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
