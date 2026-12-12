@@ -1,0 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { useWorkspace } from './workspace';
+export function useWorkspaceData(){const {tenant,user}=useWorkspace();const id=tenant?.id??'';return useQuery({queryKey:['workspace-data',user?.id,id],enabled:!!user&&!!id,queryFn:async()=>{const [channels,products,taxes]=await Promise.all([supabase.from('sales_channels').select('*',{count:'exact'}).eq('tenant_id',id).order('created_at',{ascending:false}).limit(100),supabase.from('products').select('*',{count:'exact'}).eq('tenant_id',id).order('created_at',{ascending:false}).limit(100),supabase.from('tenant_tax_profiles').select('*').eq('tenant_id',id).order('tax').limit(6)]);for(const result of [channels,products,taxes])if(result.error)throw result.error;return {channels:channels.data??[],products:products.data??[],taxes:taxes.data??[],channelCount:channels.count??0,productCount:products.count??0};}});}

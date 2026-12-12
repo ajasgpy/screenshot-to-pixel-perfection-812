@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797080119324,
+      "tag": "0000_stage_one_multitenant_base",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797080144051,
+      "tag": "0001_user_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797080281270,
+      "tag": "0002_atomic_product_save",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797080326217,
+      "tag": "0003_product_creation_identifier",
+      "breakpoints": true
+    }
+  ]
+}

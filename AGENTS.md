@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the shared workspace provider and navigation shell in the root route so every page uses one identity subscription and consistent tenant selection.
+- Keep application data tenant-scoped in both queries and PostgreSQL RLS; roles live in membership rows, never editable profiles.
+- Create organizations only through the authenticated create_tenant transaction to prevent self-enrollment in existing organizations.
+- Save products and item taxes together through the RLS-preserving save_product transaction to prevent partial records.
+- Keep public pages as empty app shells until sign-in; private queries are enabled only for authenticated users and a selected tenant.
+- Keep financial values in PostgreSQL numeric columns and validate inputs through shared schemas to prevent invalid percentages and costs.

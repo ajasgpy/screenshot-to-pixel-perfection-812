@@ -1,23 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute,Link } from '@tanstack/react-router';
+import { Store,Package,SlidersHorizontal,ShieldCheck,ArrowUpRight,ArrowRight,Plus,Check,Building2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { AccessNotice } from '@/components/app-shell';
+import { useWorkspace } from '@/lib/workspace';
+import { useWorkspaceData } from '@/lib/data';
+import { TAXES } from '@/lib/domain';
+import { pageHead } from '@/lib/metadata';
+export const Route=createFileRoute('/')({head:()=>pageHead('Visão geral','Base do seu negócio: organizações, canais de venda, produtos e tributação configurável.'),component:Index});
+function Index(){const ws=useWorkspace();const q=useWorkspaceData();const data=q.data;const configured=data?.taxes.filter(t=>t.treatment!=='not_applicable').length??0;const steps=[{label:'Canais de venda',detail:'Comissões, tarifas e custos padrão.',to:'/canais' as const,done:!!data?.channelCount},{label:'Catálogo de produtos',detail:'Identificação e custos dos seus itens.',to:'/produtos' as const,done:!!data?.productCount},{label:'Perfil tributário',detail:'Tributos aplicáveis à sua organização.',to:'/tributacao' as const,done:configured>0}];return <><div className="page-heading"><div><h1 className="page-title">Visão geral</h1><p className="page-subtitle">Seu negócio, sob uma nova perspectiva.</p></div><span className="pill neutral"><span className="dot"/>Estrutura base</span></div>{q.error&&<p className="form-error">Não foi possível carregar os dados. <Button variant="link" onClick={()=>q.refetch()}>Tentar novamente</Button></p>}<section className="welcome-band"><div><span className="eyebrow">CADA DECISÃO COMEÇA COM UMA BOA BASE</span><h2>{ws.tenant?`Tudo começa na ${ws.tenant.name}.`:'Organize a base do seu negócio.'}</h2><p>{ws.tenant?'Canais, produtos e tributos da sua organização, em um só lugar.':'Uma visão clara dos seus canais, produtos e parâmetros tributários.'}</p><div className="flex flex-wrap gap-3">{ws.user?<Button asChild><Link to="/produtos"><Plus/>Cadastrar produto</Link></Button>:<Button onClick={()=>ws.setAuthOpen(true)}>Começar agora<ArrowRight/></Button>}<Button variant="ghost" asChild><Link to="/tributacao">Perfil tributário<ArrowUpRight/></Link></Button></div></div><svg className="welcome-art" viewBox="0 0 200 155" aria-hidden="true"><path d="m48 44 42-24 42 24-42 25zM48 44v48l42 25V69m42-25v48l-42 25" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="m104 76 35-20 35 20-35 20zM104 76v40l35 20V96m35-20v40l-35 20" fill="var(--accent)" stroke="currentColor" strokeWidth="1.5"/><path d="m20 87 29-17 29 17-29 17zM20 87v33l29 17v-33m29-17v33l-29 17" fill="var(--accent)" stroke="currentColor" strokeWidth="1.5"/><path d="m90 20 0-12m58 34 14-7m-143 28 12 4" stroke="currentColor" strokeWidth="1.5"/></svg></section><div className="stat-grid">{[{label:'Produtos cadastrados',value:data?.productCount??0,note:'Itens no seu catálogo',icon:Package,color:'info'},{label:'Canais de venda',value:data?.channelCount??0,note:'Canais da organização',icon:Store,color:''},{label:'Tributos aplicáveis',value:`${configured} / 6`,note:'Perfil tributário da conta',icon:SlidersHorizontal,color:'warning'},{label:'Organização ativa',value:ws.tenant?'Conectada':'Pendente',note:ws.tenant?'Dados isolados e protegidos':'Nenhuma conta selecionada',icon:ShieldCheck,color:''}].map(({label,value,note,icon:Icon,color})=><div className="stat-card" key={label}><div className="stat-top"><span>{label}</span><div className={`stat-icon ${color}`}><Icon size={17}/></div></div><div className={`stat-value ${typeof value==='string'&&value.length>6?'!text-xl !my-4':''}`}>{q.isLoading?'—':value}</div><div className="stat-note">{note}</div></div>)}</div><div className="section-heading"><h2>Prepare sua organização</h2><span className="text-[11px] text-muted-foreground">{steps.filter(s=>s.done).length} de 3 cadastros iniciados</span></div><section className="setup-grid">{steps.map((s,i)=><div className="setup-item" key={s.to}><span className={`setup-number ${s.done?'bg-positive-soft text-positive':''}`}>{s.done?<Check size={14}/>:String(i+1).padStart(2,'0')}</span><h3>{s.label}</h3><p>{s.detail}</p><Link className="inline-flex gap-1.5 items-center text-primary text-[11px] font-semibold" to={s.to}>{s.done?'Gerenciar':'Configurar'}<ArrowRight size={13}/></Link></div>)}</section><div className="two-columns"><section><div className="section-heading"><h2>Seus canais de venda</h2><Button variant="link" size="sm" asChild><Link to="/canais">Ver todos<ArrowUpRight/></Link></Button></div>{data?.channels.length?<div className="tax-summary">{data.channels.slice(0,4).map(c=><div className="tax-summary-row" key={c.id}><span className="flex items-center gap-2"><Store size={16} className="text-primary"/>{c.name}</span><span className={`pill ${c.active?'':'neutral'}`}>{c.active?'Ativo':'Inativo'}</span></div>)}</div>:<div className="empty-state"><Store/><h3>Nenhum canal cadastrado</h3><p>Seus canais de venda aparecerão aqui.</p><Button variant="outline" size="sm" asChild><Link to="/canais"><Plus/>Adicionar canal</Link></Button></div>}</section><section><div className="section-heading"><h2>Tributação em transição</h2><span className="pill info">CBS + IBS</span></div><div className="tax-summary">{TAXES.map(t=>{const row=data?.taxes.find(r=>r.tax===t);return <div className="tax-summary-row" key={t}><span className="font-semibold">{t}<span className="ml-3 text-[10px] text-muted-foreground">{t==='CBS'||t==='IBS'?'Novo modelo':t==='ICMS'||t==='ISS'?'Em transição':'Tributo específico'}</span></span><span className={`pill ${row&&row.treatment!=='not_applicable'?'':'neutral'}`}>{row?row.treatment==='not_applicable'?'Não se aplica':'Aplicável':'Não configurado'}</span></div>;})}</div></section></div><div className="mt-6"><AccessNotice/></div></>;}
