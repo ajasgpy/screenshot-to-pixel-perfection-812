@@ -7,4 +7,11 @@
 - [x] Perfil tributário CBS/IBS/ICMS/ISS/IPI/IS.
 - [x] Testes de regras, isolamento e fluxo completo.
 
+## Ajustes do ciclo inicial
+- [ ] Adicionar criação de organização e guia flexível ao banner da Visão geral.
+- [ ] Explicar simulação versus dados reais e transição tributária em segundo banner.
+- [ ] Sinalizar campos recomendados e opcionais sem bloqueios desnecessários.
+- [ ] Refinar logo e seletor de organização na sidebar.
+- [ ] Verificar temas, fluxo inicial, navegação e testes.
+
 Etapas seguintes bloqueadas até autorização explícita.
