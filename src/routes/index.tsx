@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import {
   Store, Package, SlidersHorizontal, ShieldCheck, ArrowUpRight, ArrowRight,
-  Plus, Check, FlaskConical, Building2,
+  Plus, Check, FlaskConical,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AccessNotice } from '@/components/app-shell';
@@ -56,7 +56,7 @@ function Index() {
             <div className="flex flex-wrap gap-3">
               <Button onClick={startProduct}><Plus />Cadastrar produto</Button>
               <Button variant="outline" onClick={openOrganization}><Plus />Criar organização</Button>
-              <Button variant="ghost" asChild><Link to="/tributacao">Perfil tributário<ArrowUpRight /></Link></Button>
+              <Button variant="ghost" className="text-foreground" asChild><Link to="/tributacao">Perfil tributário<ArrowUpRight /></Link></Button>
             </div>
           </div>
           <svg className="welcome-art" viewBox="0 0 200 155" aria-hidden="true">
