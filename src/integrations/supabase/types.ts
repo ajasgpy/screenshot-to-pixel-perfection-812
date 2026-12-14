@@ -14,6 +14,86 @@ export type Database = {
   }
   public: {
     Tables: {
+      pricing_simulations: {
+        Row: {
+          channel_id: string
+          channel_tax_rate: number
+          commission_rate: number
+          created_at: string
+          desired_margin: number
+          fixed_fee: number
+          id: string
+          logistics_cost: number
+          other_expenses: number
+          packaging_cost: number
+          product_id: string
+          reference_price: number
+          tax_rules: NonNullable<Json>
+          tenant_id: string
+          units_per_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel_id: string
+          channel_tax_rate?: number
+          commission_rate?: number
+          created_at?: string
+          desired_margin?: number
+          fixed_fee?: number
+          id?: string
+          logistics_cost?: number
+          other_expenses?: number
+          packaging_cost?: number
+          product_id: string
+          reference_price?: number
+          tax_rules?: NonNullable<Json>
+          tenant_id: string
+          units_per_order?: number
+          updated_at?: string
+        }
+        Update: {
+          channel_id?: string
+          channel_tax_rate?: number
+          commission_rate?: number
+          created_at?: string
+          desired_margin?: number
+          fixed_fee?: number
+          id?: string
+          logistics_cost?: number
+          other_expenses?: number
+          packaging_cost?: number
+          product_id?: string
+          reference_price?: number
+          tax_rules?: NonNullable<Json>
+          tenant_id?: string
+          units_per_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pricing_simulations_tenant_channel_fkey"
+            columns: ["tenant_id", "channel_id"]
+            isOneToOne: false
+            referencedRelation: "sales_channels"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "pricing_simulations_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pricing_simulations_tenant_product_fkey"
+            columns: ["tenant_id", "product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
       product_tax_rules: {
         Row: {
           credit_rate: number
@@ -67,9 +147,14 @@ export type Database = {
           base_cost: number
           created_at: string
           ean: string
+          icms_st_cost: number
           id: string
+          inbound_freight: number
+          ipi_cost: number
           name: string
           sku: string
+          stock_quantity: number
+          supplier_name: string
           tenant_id: string
           unit: string
         }
@@ -80,9 +165,14 @@ export type Database = {
           base_cost?: number
           created_at?: string
           ean?: string
+          icms_st_cost?: number
           id?: string
+          inbound_freight?: number
+          ipi_cost?: number
           name: string
           sku: string
+          stock_quantity?: number
+          supplier_name?: string
           tenant_id: string
           unit?: string
         }
@@ -92,9 +182,14 @@ export type Database = {
           base_cost?: number
           created_at?: string
           ean?: string
+          icms_st_cost?: number
           id?: string
+          inbound_freight?: number
+          ipi_cost?: number
           name?: string
           sku?: string
+          stock_quantity?: number
+          supplier_name?: string
           tenant_id?: string
           unit?: string
         }
