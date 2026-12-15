@@ -36,3 +36,8 @@ use the editor.
 - Save products and item taxes together through the RLS-preserving save_product transaction to prevent partial records.
 - Keep public pages as empty app shells until sign-in; private queries are enabled only for authenticated users and a selected tenant.
 - Keep financial values in PostgreSQL numeric columns and validate inputs through shared schemas to prevent invalid percentages and costs.
+
+- Keep the pricing engine in src/lib/pricing.ts with decimal arithmetic; round only display values so reverse pricing and comparisons remain consistent.
+- Persist product-channel assumptions only in tenant-scoped pricing_simulations, never update sales_channels from a scenario; defaults are copied on add and explicitly restored.
+- Resolve tax inheritance organization → product → scenario; zeroed and not-applicable taxes contribute neither debit nor credit, and model credits on sale price capped at the component debit.
+- Treat all scenario fixed expenses as per-order amounts divided by units_per_order; acquisition is per-unit and stock is a simulation premise, not a consolidated ledger.

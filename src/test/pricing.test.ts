@@ -29,7 +29,7 @@ describe('Motor de precificação da Etapa 2', () => {
   it('soma todos os custos de aquisição por unidade', () => {
     const result = calculatePricing(acquisition, scenario, taxes);
     expect(result.acquisitionCost).toBe('25');
-    expect(result.acquisitionComponents.map((item) => item.value)).toEqual(['20', '2', '1', '0.50', '1.50']);
+    expect(result.acquisitionComponents.map((item) => item.value)).toEqual(['20', '2', '1', '0.5', '1.5']);
   });
 
   it('calcula preço projetado, equilíbrio, despesas, líquido, lucro e estoque potencial', () => {
@@ -57,8 +57,8 @@ describe('Motor de precificação da Etapa 2', () => {
       { ...scenario, desired_margin: 0, units_per_order: 1, commission_rate: 0, channel_tax_rate: 0, fixed_fee: 0, packaging_cost: 0, logistics_cost: 0, other_expenses: 0, reference_price: 0 },
       emptyTaxes(),
     );
-    expect(result.acquisitionCost).toBe('0.30');
-    expect(result.projectedPrice).toBe('0.30');
+    expect(result.acquisitionCost).toBe('0.3');
+    expect(result.projectedPrice).toBe('0.3');
   });
 
   it('aceita margem zero e bloqueia margem negativa ou maior/igual a 100%', () => {

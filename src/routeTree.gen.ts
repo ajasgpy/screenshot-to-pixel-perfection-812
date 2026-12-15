@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CanaisRouteImport } from './routes/canais'
 import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
+import { Route as PrecificacaoRouteImport } from './routes/precificacao'
 import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TributacaoRouteImport } from './routes/tributacao'
@@ -29,6 +30,11 @@ const CanaisRoute = CanaisRouteImport.update({
 const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
   id: '/configuracoes',
   path: '/configuracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrecificacaoRoute = PrecificacaoRouteImport.update({
+  id: '/precificacao',
+  path: '/precificacao',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProdutosRoute = ProdutosRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/canais': typeof CanaisRoute
   '/configuracoes': typeof ConfiguracoesRoute
+  '/precificacao': typeof PrecificacaoRoute
   '/produtos': typeof ProdutosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/tributacao': typeof TributacaoRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/canais': typeof CanaisRoute
   '/configuracoes': typeof ConfiguracoesRoute
+  '/precificacao': typeof PrecificacaoRoute
   '/produtos': typeof ProdutosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/tributacao': typeof TributacaoRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/canais': typeof CanaisRoute
   '/configuracoes': typeof ConfiguracoesRoute
+  '/precificacao': typeof PrecificacaoRoute
   '/produtos': typeof ProdutosRoute
   '/reset-password': typeof ResetPasswordRoute
   '/tributacao': typeof TributacaoRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/canais'
     | '/configuracoes'
+    | '/precificacao'
     | '/produtos'
     | '/reset-password'
     | '/tributacao'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/canais'
     | '/configuracoes'
+    | '/precificacao'
     | '/produtos'
     | '/reset-password'
     | '/tributacao'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/canais'
     | '/configuracoes'
+    | '/precificacao'
     | '/produtos'
     | '/reset-password'
     | '/tributacao'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CanaisRoute: typeof CanaisRoute
   ConfiguracoesRoute: typeof ConfiguracoesRoute
+  PrecificacaoRoute: typeof PrecificacaoRoute
   ProdutosRoute: typeof ProdutosRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   TributacaoRoute: typeof TributacaoRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/configuracoes'
       fullPath: '/configuracoes'
       preLoaderRoute: typeof ConfiguracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/precificacao': {
+      id: '/precificacao'
+      path: '/precificacao'
+      fullPath: '/precificacao'
+      preLoaderRoute: typeof PrecificacaoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produtos': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CanaisRoute: CanaisRoute,
   ConfiguracoesRoute: ConfiguracoesRoute,
+  PrecificacaoRoute: PrecificacaoRoute,
   ProdutosRoute: ProdutosRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   TributacaoRoute: TributacaoRoute,

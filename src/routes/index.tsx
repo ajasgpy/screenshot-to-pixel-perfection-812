@@ -43,7 +43,7 @@ function Index() {
     <>
       <div className="page-heading">
         <div><h1 className="page-title">Visão geral</h1><p className="page-subtitle">Seu negócio, sob uma nova perspectiva.</p></div>
-        <span className="pill neutral"><span className="dot" />Estrutura base</span>
+        <span className="pill neutral"><span className="dot" />Precificação e simulação</span>
       </div>
       {q.error && <p className="form-error">Não foi possível carregar os dados. <Button variant="link" onClick={() => q.refetch()}>Tentar novamente</Button></p>}
 
@@ -54,7 +54,8 @@ function Index() {
             <h2>{ws.tenant ? `Tudo começa na ${ws.tenant.name}.` : 'Organize a base do seu negócio.'}</h2>
             <p>{ws.tenant ? 'Canais, produtos e tributos da sua organização, em um só lugar.' : 'Uma visão clara dos seus canais, produtos e parâmetros tributários.'}</p>
             <div className="flex flex-wrap gap-3">
-              <Button onClick={startProduct}><Plus />Cadastrar produto</Button>
+              <Button asChild><Link to="/precificacao">Simular preço<ArrowRight /></Link></Button>
+              <Button variant="outline" onClick={startProduct}><Plus />Cadastrar produto</Button>
               <Button variant="outline" onClick={openOrganization}><Plus />Criar organização</Button>
               <Button variant="ghost" className="text-foreground" asChild><Link to="/tributacao">Perfil tributário<ArrowUpRight /></Link></Button>
             </div>

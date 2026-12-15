@@ -38,7 +38,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [mobile, setMobile] = useState(false);
-  const page = nav.find((item) => item.to === location.pathname)?.label ?? 'Configurações';
+  const page = location.pathname === '/precificacao' ? 'Precificação' : nav.find((item) => item.to === location.pathname)?.label ?? 'Configurações';
 
   async function signOut() {
     await qc.cancelQueries();
@@ -92,8 +92,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
         <div className="sidebar-label">GESTÃO DO NEGÓCIO</div>
         <div>
+          <Link to="/precificacao" className={`nav-item ${location.pathname === '/precificacao' ? 'active' : ''}`} onClick={() => setMobile(false)}><Calculator />Precificação</Link>
           {[
-            { label: 'Precificação', icon: Calculator },
             { label: 'Aquisições', icon: ShoppingCart },
             { label: 'Vendas', icon: ReceiptText },
             { label: 'Resultados', icon: ChartNoAxesCombined },
@@ -105,7 +105,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <div className="mt-auto pt-8">
           <div className="flex items-center justify-between px-3 py-4 border-b border-border mb-3">
-            <span className="text-[11px] text-muted-foreground">Etapa 1 · Estrutura base</span>
+            <span className="text-[11px] text-muted-foreground">Etapa 2 · Simulações</span>
             <span className="pill">Em andamento</span>
           </div>
           <Link to="/configuracoes" className={`nav-item ${location.pathname === '/configuracoes' ? 'active' : ''}`} onClick={() => setMobile(false)}>
@@ -126,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="text-xs font-semibold">{page}</span>
           </div>
           <div className="topbar-right">
-            <span className="pill neutral breadcrumb-secondary"><span className="dot" />Etapa 1</span>
+            <span className="pill neutral breadcrumb-secondary"><span className="dot" />Etapa 2</span>
             <Button variant="ghost" size="icon" aria-label={ws.theme === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'} title="Alterar tema" onClick={ws.toggleTheme}>
               {ws.theme === 'light' ? <Moon /> : <Sun />}
             </Button>

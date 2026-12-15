@@ -1,7 +1,7 @@
 import { describe,expect,it } from 'vitest';
 import { channelSchema,productSchema,percentage,taxSchema,organizationSchema } from '@/lib/domain';
 const channel={name:'Loja física',kind:'physical',commission_rate:12.5,fixed_fee:2.35,tax_rate:0,packaging_cost:1.25,logistics_cost:0,active:true};
-const product={name:'Produto',sku:'P-001',ean:'',unit:'UN',base_cost:12.34,additional_cost:0,active:true};
+const product={name:'Produto',sku:'P-001',ean:'',unit:'UN',base_cost:12.34,additional_cost:0,inbound_freight:0,ipi_cost:0,icms_st_cost:0,stock_quantity:0,supplier_name:'',active:true};
 describe('Regras da Etapa 1',()=>{
  it('exige apenas o nome para iniciar uma organização',()=>{expect(organizationSchema.safeParse({name:'Minha empresa'}).success).toBe(true);expect(organizationSchema.safeParse({name:' '}).success).toBe(false);});
  it('rejeita percentuais de 100% ou superiores',()=>{expect(percentage.safeParse(100).success).toBe(false);expect(percentage.safeParse(101).success).toBe(false);expect(percentage.safeParse(99.9999).success).toBe(true);});

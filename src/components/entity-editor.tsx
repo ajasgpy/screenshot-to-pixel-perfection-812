@@ -116,8 +116,17 @@ export function EntityEditor({ kind, open, onClose, record }: { kind: 'channel' 
                 <label className="field"><Label>Código / SKU</Label><input name="sku" required maxLength={80} defaultValue={product?.sku ?? ''} /></label>
                 <label className="field"><Label>Unidade</Label><select name="unit" defaultValue={product?.unit ?? 'UN'}>{['UN', 'KG', 'L', 'M', 'CX'].map((unit) => <option key={unit}>{unit}</option>)}</select></label>
                 <label className="field wide"><Label optional>Código EAN</Label><input name="ean" inputMode="numeric" pattern="([0-9]{8}|[0-9]{12}|[0-9]{13}|[0-9]{14})?" defaultValue={product?.ean ?? ''} /></label>
-                <label className="field"><Label optional>Custo base (R$)</Label><input name="base_cost" type="number" min="0" max="999999999999.99" step="0.01" defaultValue={product?.base_cost ?? 0} /></label>
-                <label className="field"><Label optional>Custos adicionais (R$)</Label><input name="additional_cost" type="number" min="0" max="999999999999.99" step="0.01" defaultValue={product?.additional_cost ?? 0} /></label>
+                <label className="field wide"><Label optional>Fornecedor</Label><input name="supplier_name" maxLength={160} defaultValue={product?.supplier_name ?? ''} placeholder="Opcional" /></label>
+                <h3 className="form-section field wide">CUSTOS DE AQUISIÇÃO POR UNIDADE</h3>
+                <p className="form-hint field wide">Valores de entrada do produto, separados das taxas do canal. Custos não informados ficam em zero; nenhuma compra real é registrada.</p>
+                {[
+                  { key: 'base_cost', label: 'Compra unitária (R$)' },
+                  { key: 'inbound_freight', label: 'Frete de entrada (R$)' },
+                  { key: 'ipi_cost', label: 'IPI na aquisição (R$)' },
+                  { key: 'icms_st_cost', label: 'ICMS-ST (R$)' },
+                  { key: 'additional_cost', label: 'Outros custos de entrada (R$)' },
+                ].map(({ key, label }) => <AcquisitionField key={key} name={key} label={label} value={product?.[key as 'base_cost' | 'inbound_freight' | 'ipi_cost' | 'icms_st_cost' | 'additional_cost'] ?? 0} />)}
+                <label className="field"><Label optional>Estoque informado (unidades)</Label><input name="stock_quantity" type="number" min="0" max="999999999999.99" step="0.01" defaultValue={product?.stock_quantity ?? 0} /><span className="form-hint">Premissa para lucro potencial, não saldo de compras/vendas.</span></label>
               </>
             )}
           </div>
@@ -129,4 +138,10 @@ export function EntityEditor({ kind, open, onClose, record }: { kind: 'channel' 
       </DialogContent>
     </Dialog>
   );
+}
+
+function AcquisitionField({ name, label, value }: { name: string; label: string; value: number }) {
+  const [notApplicable, setNotApplicable] = useState(value === 0);
+  const [amount, setAmount] = useState(String(value));
+  return <div className="field"><label><Label optional>{label}</Label><input aria-label={label} name={name} type="number" min="0" max="999999999999.99" step="0.01" readOnly={notApplicable} value={notApplicable ? '0' : amount} onChange={e => setAmount(e.target.value)} /></label><label className="cost-checkbox"><input type="checkbox" checked={notApplicable} onChange={e => setNotApplicable(e.target.checked)} />Não se aplica (0)</label></div>;
 }
