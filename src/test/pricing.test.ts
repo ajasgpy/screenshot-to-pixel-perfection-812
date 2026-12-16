@@ -1,7 +1,7 @@
 import Decimal from 'decimal.js';
 import { describe, expect, it } from 'vitest';
-import { simulationSchema, emptyTaxes } from '@/lib/domain';
-import { calculatePricing, resolveTaxRules, restoreChannelDefaults, scenarioFromChannel } from '@/lib/pricing';
+import { simulationSchema, emptyTaxes, taxSchema } from '@/lib/domain';
+import { calculatePricing, resolveTaxRules, restoreChannelDefaults, scenarioFromChannel, highestProfit } from '@/lib/pricing';
 
 const acquisition = {
   base_cost: 20,
@@ -26,6 +26,26 @@ const scenario = {
 const taxes = emptyTaxes().map((rule) => rule.tax === 'CBS' ? { ...rule, treatment: 'applicable' as const, rate: 8, credit_rate: 3 } : rule);
 
 describe('Motor de precificação da Etapa 2', () => {
+  it('destaca o maior lucro, reconhece empates e não inventa vencedor sem projeções', () => {
+    expect(highestProfit(['5.57','4.85','5.570'])).toBe('5.57');
+    expect(new Decimal('5.570').eq(highestProfit(['5.57','5.570'])!)).toBe(true);
+    expect(highestProfit([])).toBeNull();
+  });
+  it('divide todas as despesas fixas pela quantidade de unidades do pedido', () => {
+    const result = calculatePricing(acquisition, scenario, emptyTaxes());
+    expect(result.fixedPerUnit).toBe('5');
+    expect(result.fixedFeePerUnit).toBe('1.5');
+    expect(result.packagingPerUnit).toBe('0.5');
+    expect(result.logisticsPerUnit).toBe('2');
+    expect(result.otherExpensesPerUnit).toBe('1');
+  });
+  it('limita crédito ao débito do próprio tributo e não gera crédito em componente não aplicável', () => {
+    const rules = emptyTaxes().map(rule => ({...rule, rate:5, credit_rate:9, treatment:rule.tax==='CBS'?'applicable' as const:'not_applicable' as const}));
+    const result = calculatePricing(acquisition, scenario, rules);
+    expect(result.taxLines.every(line => line.net_amount === '0')).toBe(true);
+    expect(result.taxLines.find(line => line.tax === 'CBS')?.credit_amount).toBe(result.taxLines.find(line => line.tax === 'CBS')?.gross_amount);
+    expect(result.taxLines.find(line => line.tax === 'IBS')?.credit_amount).toBe('0');
+  });
   it('soma todos os custos de aquisição por unidade', () => {
     const result = calculatePricing(acquisition, scenario, taxes);
     expect(result.acquisitionCost).toBe('25');
@@ -83,6 +103,10 @@ describe('Motor de precificação da Etapa 2', () => {
 
   it('bloqueia uma soma de margem, taxas e tributos igual ou superior a 100%', () => {
     expect(() => calculatePricing(acquisition, { ...scenario, desired_margin: 83 }, taxes)).toThrow('soma de margem, taxas e tributos');
+  });
+
+  it('normaliza alíquota e crédito para zero quando marcado como zerado', () => {
+    expect(taxSchema.parse({tax:'IPI',treatment:'zeroed',rate:8,credit_rate:2})).toMatchObject({rate:0,credit_rate:0});
   });
 
   it('distingue tributo ativo, não aplicável e zerado', () => {

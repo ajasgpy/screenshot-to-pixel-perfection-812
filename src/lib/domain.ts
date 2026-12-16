@@ -34,7 +34,7 @@ export const taxSchema = z.object({
   treatment: z.enum(['inherit', 'applicable', 'not_applicable', 'specific', 'zeroed']),
   rate: percentage,
   credit_rate: percentage,
-});
+}).transform(rule => rule.treatment === 'zeroed' ? { ...rule, rate: 0, credit_rate: 0 } : rule);
 export type TaxRule = z.infer<typeof taxSchema>;
 export const simulationSchema = z.object({
   desired_margin: z.coerce.number().finite().min(0, 'A margem líquida não pode ser negativa.').lt(100, 'A margem líquida desejada deve ser menor que 100%.'),

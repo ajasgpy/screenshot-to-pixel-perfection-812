@@ -10,7 +10,7 @@ import { AccessNotice } from './app-shell';
 import { useWorkspace } from '@/lib/workspace';
 import { useWorkspaceData } from '@/lib/data';
 import { currency, percent, taxSchema, type TaxRule } from '@/lib/domain';
-import { calculatePricing, resolveTaxRules, scenarioFromChannel, type PricingResult } from '@/lib/pricing';
+import { calculatePricing, resolveTaxRules, scenarioFromChannel, highestProfit, type PricingResult } from '@/lib/pricing';
 import { simulationDataOptions, readScenarioTaxes, type Simulation } from '@/lib/simulation-data';
 import { supabase } from '@/integrations/supabase/client';
 import type { Product, Channel } from './entity-editor';
@@ -68,7 +68,7 @@ function ProductSimulation({ product, channels, tenantTaxes }: { product: Produc
     try { return { row, result: calculatePricing(product, row, resolveTaxRules(baseTaxes, readScenarioTaxes(row.tax_rules))), error: '' }; }
     catch (error) { return { row, result: null, error: error instanceof Error ? error.message : 'Revise os parâmetros.' }; }
   });
-  const best = results.filter(item => item.result).reduce<Decimal | null>((highest, item) => !highest || new Decimal(item.result!.profit).gt(highest) ? new Decimal(item.result!.profit) : highest, null);
+  const best = highestProfit(results.flatMap(item => item.result ? [item.result.profit] : []));
   const acquisition = new Decimal(product.base_cost).plus(product.inbound_freight).plus(product.ipi_cost).plus(product.icms_st_cost).plus(product.additional_cost);
   return <>
     <div className="acquisition-summary"><div><span className="eyebrow">CUSTO UNITÁRIO DE AQUISIÇÃO</span><strong>{currency(acquisition.toString())}</strong><p>Compra + frete de entrada + IPI + ICMS-ST + outros custos</p></div><div><span className="eyebrow">ESTOQUE INFORMADO</span><strong>{product.stock_quantity > 0 ? String(product.stock_quantity) : 'Não informado'}</strong><p>Premissa de potencial, não saldo consolidado</p></div></div>

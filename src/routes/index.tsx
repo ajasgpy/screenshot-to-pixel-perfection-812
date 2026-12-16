@@ -150,7 +150,7 @@ function Index() {
           <div className="tax-summary">
             {TAXES.map((tax) => {
               const row = data?.taxes.find((item) => item.tax === tax);
-              return <div className="tax-summary-row" key={tax}><span className="font-semibold">{tax}<span className="ml-3 text-[10px] text-muted-foreground">{tax === 'CBS' || tax === 'IBS' ? 'Novo modelo' : tax === 'ICMS' || tax === 'ISS' ? 'Em transição' : 'Tributo específico'}</span></span><span className={`pill ${row && row.treatment !== 'not_applicable' ? '' : 'neutral'}`}>{row ? row.treatment === 'not_applicable' ? 'Não se aplica' : 'Aplicável' : 'Não configurado'}</span></div>;
+              return <div className="tax-summary-row" key={tax}><span className="font-semibold">{tax}<span className="ml-3 text-[10px] text-muted-foreground">{tax === 'CBS' || tax === 'IBS' ? 'Novo modelo' : tax === 'ICMS' || tax === 'ISS' ? 'Em transição' : 'Tributo específico'}</span></span><span className={`pill ${row && row.treatment !== 'not_applicable' ? '' : 'neutral'}`}>{row ? row.treatment === 'not_applicable' ? 'Não se aplica' : row.treatment === 'zeroed' ? 'Zerado' : `Ativo ${row.rate}%` : 'Não configurado'}</span></div>;
             })}
           </div>
         </section>

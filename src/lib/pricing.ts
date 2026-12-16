@@ -207,3 +207,7 @@ export function calculatePricing(acquisition: AcquisitionInput, scenario: Scenar
     taxLines,
   };
 }
+
+export function highestProfit(values: string[]): string | null {
+  return values.reduce<string | null>((highest, value) => highest === null || new Decimal(value).gt(highest) ? value : highest, null);
+}
