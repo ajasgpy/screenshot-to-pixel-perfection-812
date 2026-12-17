@@ -22,5 +22,12 @@
 - [x] Criar tela de simulação, composição de custos, preço de referência e comparativo entre canais.
 - [x] Adicionar testes de fórmulas e validações e verificar o fluxo completo nos dois temas e no celular.
 
-# Etapa 3 — bloqueada
-Aquisições Deferidas e Vendas Deferidas somente após autorização explícita.
+# Etapa 3 — Operações reais
+- [ ] Criar aquisições, vendas e histórico com isolamento por organização.
+- [ ] Validar cálculos decimais, datas, quantidades e confirmação de deferimento.
+- [ ] Criar telas, filtros simples, totais exclusivos de Deferidas e estados vazios.
+- [ ] Preservar padrões/simulações e comparar venda real com cenário congelado.
+- [ ] Verificar testes, fluxo autenticado, histórico, cancelamento, temas e celular.
+
+# Etapa 4 — bloqueada
+Movimento por período e leitura gerencial somente após autorização explícita.

@@ -43,6 +43,13 @@
       "when": 1797382609343,
       "tag": "0005_validate_simulation_tax_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797466167145,
+      "tag": "0006_create_real_operations",
+      "breakpoints": true
     }
   ]
 }

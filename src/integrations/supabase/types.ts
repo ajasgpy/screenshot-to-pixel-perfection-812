@@ -14,6 +14,142 @@ export type Database = {
   }
   public: {
     Tables: {
+      acquisitions: {
+        Row: {
+          actual_unit_cost: number
+          cancellation_reason: string
+          cancelled_at: string | null
+          confirmed_at: string | null
+          confirmed_by: string | null
+          created_at: string
+          freight: number
+          gross_amount: number
+          id: string
+          notes: string
+          operation_date: string
+          other_expenses: number
+          product_id: string
+          product_name: string
+          quantity: number
+          status: string
+          tax_amount: number
+          tax_entries: NonNullable<Json>
+          tenant_id: string
+          total_amount: number
+          unit_amount: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actual_unit_cost?: number
+          cancellation_reason?: string
+          cancelled_at?: string | null
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          created_at?: string
+          freight?: number
+          gross_amount?: number
+          id?: string
+          notes?: string
+          operation_date?: string
+          other_expenses?: number
+          product_id: string
+          product_name?: string
+          quantity?: number
+          status?: string
+          tax_amount?: number
+          tax_entries?: NonNullable<Json>
+          tenant_id: string
+          total_amount?: number
+          unit_amount?: number
+          updated_at?: string
+        }
+        Update: {
+          actual_unit_cost?: number
+          cancellation_reason?: string
+          cancelled_at?: string | null
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          created_at?: string
+          freight?: number
+          gross_amount?: number
+          id?: string
+          notes?: string
+          operation_date?: string
+          other_expenses?: number
+          product_id?: string
+          product_name?: string
+          quantity?: number
+          status?: string
+          tax_amount?: number
+          tax_entries?: NonNullable<Json>
+          tenant_id?: string
+          total_amount?: number
+          unit_amount?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "acquisitions_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "acquisitions_tenant_id_product_id_fkey"
+            columns: ["tenant_id", "product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
+      operation_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          after_record: NonNullable<Json>
+          before_record: Json | null
+          id: string
+          kind: string
+          occurred_at: string
+          operation_id: string
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          after_record: NonNullable<Json>
+          before_record?: Json | null
+          id?: string
+          kind: string
+          occurred_at?: string
+          operation_id: string
+          tenant_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          after_record?: NonNullable<Json>
+          before_record?: Json | null
+          id?: string
+          kind?: string
+          occurred_at?: string
+          operation_id?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "operation_events_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pricing_simulations: {
         Row: {
           channel_id: string
@@ -225,6 +361,134 @@ export type Database = {
         }
         Relationships: []
       }
+      sales: {
+        Row: {
+          cancellation_reason: string
+          cancelled_at: string | null
+          channel_id: string | null
+          channel_name: string
+          confirmed_at: string | null
+          confirmed_by: string | null
+          created_at: string
+          deductions: number
+          discount: number
+          fee: number
+          freight: number
+          gross_amount: number
+          id: string
+          margin: number
+          merchandise_cost: number
+          net_amount: number
+          notes: string
+          operation_date: string
+          other_expenses: number
+          packaging: number
+          product_id: string
+          product_name: string
+          quantity: number
+          result_amount: number
+          simulation_snapshot: Json | null
+          status: string
+          tax_amount: number
+          tax_entries: NonNullable<Json>
+          tenant_id: string
+          unit_amount: number
+          unit_cost: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancellation_reason?: string
+          cancelled_at?: string | null
+          channel_id?: string | null
+          channel_name?: string
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          created_at?: string
+          deductions?: number
+          discount?: number
+          fee?: number
+          freight?: number
+          gross_amount?: number
+          id?: string
+          margin?: number
+          merchandise_cost?: number
+          net_amount?: number
+          notes?: string
+          operation_date?: string
+          other_expenses?: number
+          packaging?: number
+          product_id: string
+          product_name?: string
+          quantity?: number
+          result_amount?: number
+          simulation_snapshot?: Json | null
+          status?: string
+          tax_amount?: number
+          tax_entries?: NonNullable<Json>
+          tenant_id: string
+          unit_amount?: number
+          unit_cost?: number
+          updated_at?: string
+        }
+        Update: {
+          cancellation_reason?: string
+          cancelled_at?: string | null
+          channel_id?: string | null
+          channel_name?: string
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          created_at?: string
+          deductions?: number
+          discount?: number
+          fee?: number
+          freight?: number
+          gross_amount?: number
+          id?: string
+          margin?: number
+          merchandise_cost?: number
+          net_amount?: number
+          notes?: string
+          operation_date?: string
+          other_expenses?: number
+          packaging?: number
+          product_id?: string
+          product_name?: string
+          quantity?: number
+          result_amount?: number
+          simulation_snapshot?: Json | null
+          status?: string
+          tax_amount?: number
+          tax_entries?: NonNullable<Json>
+          tenant_id?: string
+          unit_amount?: number
+          unit_cost?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sales_tenant_id_channel_id_fkey"
+            columns: ["tenant_id", "channel_id"]
+            isOneToOne: false
+            referencedRelation: "sales_channels"
+            referencedColumns: ["tenant_id", "id"]
+          },
+          {
+            foreignKeyName: "sales_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sales_tenant_id_product_id_fkey"
+            columns: ["tenant_id", "product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["tenant_id", "id"]
+          },
+        ]
+      }
       sales_channels: {
         Row: {
           active: boolean
@@ -367,11 +631,37 @@ export type Database = {
     }
     Functions: {
       create_tenant: { Args: { tenant_name: string }; Returns: string }
+      operation_totals: {
+        Args: {
+          p_channel?: string
+          p_from?: string
+          p_kind: string
+          p_product?: string
+          p_tenant: string
+          p_to?: string
+        }
+        Returns: Json
+      }
+      sale_simulation_snapshot: {
+        Args: { p_channel: string; p_product: string; p_tenant: string }
+        Returns: Json
+      }
       save_product: {
         Args: {
           p_data: Json
           p_product: string
           p_taxes: Json
+          p_tenant: string
+        }
+        Returns: string
+      }
+      transition_operation: {
+        Args: {
+          p_action: string
+          p_confirm: boolean
+          p_id: string
+          p_kind: string
+          p_reason?: string
           p_tenant: string
         }
         Returns: string

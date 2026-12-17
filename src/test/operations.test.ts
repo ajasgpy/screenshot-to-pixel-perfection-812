@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { calculateOperation, emptyActualTaxes, operationSchema, validateDeferral, countsAsReal, operationPayload } from '@/lib/operations';
+const input = { product_id:'11111111-1111-4111-8111-111111111111', channel_id:'', operation_date:'2026-12-16',quantity:'10',unit_amount:'20.10',freight:'10',other_expenses:'5',unit_cost:'12.50',discount:'1',fee:'2',packaging:'3',notes:'',tax_entries:emptyActualTaxes().map(t => t.tax==='CBS'?{...t,treatment:'applicable' as const,amount:'8',credit:'3'}:t) };
+describe('Operações reais da Etapa 3',()=>{
+ it('apura aquisição com quantidade, despesas e tributo líquido',()=>{const r=calculateOperation('acquisition',input); expect(r.gross).toBe('201');expect(r.taxes).toBe('5');expect(r.total).toBe('221');expect(r.unitCost).toBe('22.1');});
+ it('apura receita, deduções, mercadoria e resultado de venda',()=>{const r=calculateOperation('sale',input);expect(r.gross).toBe('201');expect(r.deductions).toBe('26');expect(r.net).toBe('175');expect(r.merchandiseCost).toBe('125');expect(r.result).toBe('50');expect(r.margin).toBe('25');});
+ it('somente Deferidas contam como real',()=>{expect(countsAsReal('deferred')).toBe(true);for(const status of ['draft','cancelled','simulation'])expect(countsAsReal(status)).toBe(false);});
+ it('quantidade zero é rascunho válido mas não pode ser deferida',()=>{const parsed=operationSchema.parse({...input,quantity:'0',discount:'0'});expect(()=>calculateOperation('acquisition',parsed)).not.toThrow();expect(()=>validateDeferral(parsed,'2026-12-17')).toThrow('maior que zero');});
+ it('não permite quantidade negativa',()=>expect(operationSchema.safeParse({...input,quantity:'-1'}).success).toBe(false));
+ it('não permite custos negativos',()=>{for(const key of ['unit_amount','freight','other_expenses','unit_cost','fee','packaging','discount'])expect(operationSchema.safeParse({...input,[key]:'-0.01'}).success).toBe(false);});
+ it('bloqueia desconto que tornaria o preço negativo',()=>expect(()=>calculateOperation('sale',{...input,discount:'202'})).toThrow('desconto'));
+ it('aceita prejuízo real sem inventar margem mínima',()=>{expect(calculateOperation('sale',{...input,unit_cost:'100'}).result).toBe('-825');});
+ it('bloqueia datas inexistentes e anteriores ao mínimo',()=>{for(const d of ['2026-02-30','1899-12-31',''])expect(operationSchema.safeParse({...input,operation_date:d}).success).toBe(false);});
+ it('bloqueia data futura ao deferir, mas permite rascunho futuro',()=>{const parsed=operationSchema.parse({...input,operation_date:'2026-12-18'});expect(()=>validateDeferral(parsed,'2026-12-17')).toThrow('futura');expect(()=>validateDeferral(operationSchema.parse(input),'2026-12-17')).not.toThrow();});
+ it('exige produto válido',()=>expect(operationSchema.safeParse({...input,product_id:''}).success).toBe(false));
+ it('ignora tributos não aplicáveis e zerados',()=>{const r=calculateOperation('acquisition',{...input,tax_entries:emptyActualTaxes().map(t=>({...t,treatment:'zeroed',amount:'10',credit:'5'}))});expect(r.taxes).toBe('0');});
+ it('não aceita crédito superior ao débito, negativo ou componentes duplicados',()=>{expect(operationSchema.safeParse({...input,tax_entries:emptyActualTaxes().map(t=>({...t,amount:'1',credit:'2'}))}).success).toBe(false);expect(operationSchema.safeParse({...input,tax_entries:Array(6).fill(emptyActualTaxes()[0])}).success).toBe(false);});
+ it('mantém precisão decimal em frações e centavos',()=>{const r=calculateOperation('acquisition',{...input,quantity:'0.3',unit_amount:'0.1',freight:'0.2',other_expenses:'0.1',tax_entries:emptyActualTaxes()});expect(r.total).toBe('0.33');expect(r.unitCost).toBe('1.1');});
+ it('payload real não contém status, padrões ou parâmetros de simulação',()=>{const p=operationPayload('sale',operationSchema.parse(input));expect(p).not.toHaveProperty('status');expect(p).not.toHaveProperty('simulation_snapshot');expect(p).not.toHaveProperty('commission_rate');});
+});
