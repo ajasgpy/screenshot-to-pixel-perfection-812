@@ -15,12 +15,12 @@
 - [x] Verificar temas, fluxo inicial, navegação e testes.
 
 # Etapa 2 — Precificação e simulação multicanal
-- [ ] Ampliar custos de aquisição e estoque dos produtos, mantendo isolamento por organização.
-- [ ] Persistir cenários Produto + Canal sem alterar regras padrão dos canais.
-- [ ] Implementar motor decimal com preço projetado, equilíbrio, lucro, margem e estoque potencial.
-- [ ] Permitir tributos Ativos, Não se aplica ou Zerados, com herança e ajustes por cenário.
-- [ ] Criar tela de simulação, composição de custos, preço de referência e comparativo entre canais.
-- [ ] Adicionar testes de fórmulas e validações e verificar o fluxo completo nos dois temas e no celular.
+- [x] Ampliar custos de aquisição e estoque dos produtos, mantendo isolamento por organização.
+- [x] Persistir cenários Produto + Canal sem alterar regras padrão dos canais.
+- [x] Implementar motor decimal com preço projetado, equilíbrio, lucro, margem e estoque potencial.
+- [x] Permitir tributos Ativos, Não se aplica ou Zerados, com herança e ajustes por cenário.
+- [x] Criar tela de simulação, composição de custos, preço de referência e comparativo entre canais.
+- [x] Adicionar testes de fórmulas e validações e verificar o fluxo completo nos dois temas e no celular.
 
 # Etapa 3 — bloqueada
 Aquisições Deferidas e Vendas Deferidas somente após autorização explícita.
